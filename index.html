@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LexionTech Solution — Branding | Marketing | Growing</title>
+<meta name="description" content="LexionTech Solution — your trusted partner for web, app, software, server and digital solutions." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="heroCanvas" aria-hidden="true"></canvas>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div id="lxLoader" role="status" aria-live="polite" aria-label="Loading LexionTech">
+  <div class="lx-stage" id="lxStage">
+    <div class="lx-glow"></div>
+    <canvas id="lxCanvas"></canvas>
+    <div class="lx-core" id="lxCore"><img src="assets/logo-mark.png" alt=""></div>
+  </div>
+  <div class="lx-foot" id="lxFoot">
+    <img src="assets/logo-wordmark.png" alt="LexionTech">
+    <div class="lx-pct" id="lxPct">0%</div>
+  </div>
+</div>
+
+<!-- ENTRY PORTAL -->
+<div class="entry-portal" id="entryPortal" role="button" tabindex="0" aria-label="Enter LexionTech">
+  <div class="entry-portal-stage" id="entryPortalStage">
+    <p class="eyebrow">BRANDING &nbsp;·&nbsp; MARKETING &nbsp;·&nbsp; GROWING</p>
+  <h2 class="entry-headline"><img src="assets/logo-wordmark.png" alt="LexionTech" id="portalLetter"></h2>
+    <p class="entry-hint">Click or scroll to enter</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="siteNav">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <img src="assets/logo-mark.png" alt="LexionTech logo" class="brand-logo">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#about" data-route="about">About</a>
+      <a href="#services" data-route="services">Services</a>
+      <a href="#work" data-route="home">Work</a>
+      <a href="#contact" data-route="contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Start a Project</a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ========== HOME ========== -->
+<section class="page" id="route-home" data-page="home">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-glow" data-parallax="0.12"></div>
+    <div class="hero-orb hero-orb-a" data-parallax="0.18" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-b" data-parallax="-0.14" aria-hidden="true"></div>
+    <div class="hero-content reveal">
+      <p class="eyebrow">BRANDING &nbsp;·&nbsp; MARKETING &nbsp;·&nbsp; GROWING</p>
+      <h1 class="hero-title">WE BUILD THE<br><span class="grad-text">DIGITAL FUTURE.</span></h1>
+      <p class="hero-sub">From powerful software and modern websites to intelligent server infrastructure and digital marketing, we help businesses transform ideas into impactful digital experiences.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn btn-primary">Explore Our Services</a>
+        <a href="#contact" class="btn btn-ghost">Let's Work Together</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section intro-section">
+    <div class="container">
+      <p class="eyebrow center reveal">WHO WE ARE</p>
+      <h2 class="section-title center reveal">MORE THAN A DIGITAL AGENCY.<br><span class="grad-text">YOUR TECHNOLOGY PARTNER.</span></h2>
+      <p class="section-sub center reveal">LexionTech brings software engineering, web development, server infrastructure, creative design, content production, and digital marketing together under one roof — so you don't juggle five vendors to grow one business.</p>
+      <div class="pillars reveal">
+        <div class="pillar-card glass"><div class="pillar-num">01</div><h3>Develop</h3><p>Robust, scalable code built right the first time.</p></div>
+        <div class="pillar-card glass"><div class="pillar-num">02</div><h3>Design</h3><p>Interfaces that feel premium and work everywhere.</p></div>
+        <div class="pillar-card glass"><div class="pillar-num">03</div><h3>Deploy</h3><p>Reliable infrastructure that keeps you online.</p></div>
+        <div class="pillar-card glass"><div class="pillar-num">04</div><h3>Grow</h3><p>Marketing and support that compounds results.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services-section" id="services">
+    <div class="section-bg-glow" data-parallax="0.08" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow center reveal">WHAT WE DO</p>
+      <h2 class="section-title center reveal">OUR SERVICES</h2>
+      <div class="services-grid reveal" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="section why-section">
+    <div class="container why-grid">
+      <div class="why-copy reveal">
+        <p class="eyebrow">WHY LEXIONTECH</p>
+        <h2 class="section-title">ONE PARTNER.<br><span class="grad-text">COMPLETE DIGITAL SOLUTIONS.</span></h2>
+        <p class="section-sub">No handoffs between agencies. One accountable team across your software, your site, your servers and your growth.</p>
+      </div>
+      <ul class="why-list reveal">
+        <li class="glass">All-in-one digital solutions</li>
+        <li class="glass">Custom-built technology</li>
+        <li class="glass">Creative and modern design</li>
+        <li class="glass">Reliable server infrastructure</li>
+        <li class="glass">Business-focused approach</li>
+        <li class="glass">Ongoing technical support</li>
+        <li class="glass">Scalable solutions</li>
+        <li class="glass">Dedicated project execution</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TECH ECOSYSTEM -->
+  <section class="section tech-section">
+    <div class="section-bg-grid" data-parallax="-0.06" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow center reveal">UNDER THE HOOD</p>
+      <h2 class="section-title center reveal">OUR TECHNOLOGY ECOSYSTEM</h2>
+      <p class="section-sub center reveal">A selection of tools and platforms in our toolkit — the right mix is chosen per project, not every project uses every tool.</p>
+      <div class="tech-marquee reveal" id="techMarquee" aria-label="Technology ecosystem logos"></div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO -->
+  <section class="section work-section" id="work">
+    <div class="container">
+      <p class="eyebrow center reveal">OUR WORK</p>
+      <h2 class="section-title center reveal">PROJECT SHOWCASE</h2>
+      <p class="section-sub center reveal">Project placeholders — real case studies will populate this gallery as projects are completed and approved for showcase.</p>
+      <div class="portfolio-grid reveal" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process-section">
+    <div class="container">
+      <p class="eyebrow center reveal">HOW WE WORK</p>
+      <h2 class="section-title center reveal">OUR WORK PROCESS</h2>
+      <div class="timeline reveal" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="section founders-section">
+    <div class="section-bg-glow" data-parallax="0.07" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow center reveal">THE TEAM</p>
+      <h2 class="section-title center reveal">THE PEOPLE BEHIND LEXIONTECH</h2>
+      <div class="founders-grid reveal">
+        <div class="founder-card glass">
+          <div class="founder-photo" data-parallax="0.05">SK</div>
+          <h3>SANJAY</h3>
+          <p class="founder-role">Founder — LexionTech Solution</p>
+          <p class="founder-bio">Leads product and technology direction, placeholder bio — add a short professional introduction here.</p>
+          <a href="https://www.linkedin.com/in/sanjayarumugam/" target="_blank" rel="noopener noreferrer" class="founder-link">LinkedIn Profile →</a>
+        </div>
+        <div class="founder-card glass">
+          <div class="founder-photo" data-parallax="-0.05">PB</div>
+          <h3>PRABANJAN</h3>
+          <p class="founder-role">Co-Founder — LexionTech Solution</p>
+          <p class="founder-bio">Leads delivery and client partnerships, placeholder bio — add a short professional introduction here.</p>
+          <a href="https://www.linkedin.com/in/prabanjan-r/" target="_blank" rel="noopener noreferrer" class="founder-link">LinkedIn Profile →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="cta-bg" data-parallax="0.1"></div>
+    <div class="container cta-inner reveal">
+      <h2 class="section-title center">LET'S BUILD SOMETHING<br><span class="grad-text">EXTRAORDINARY.</span></h2>
+      <p class="section-sub center">Have an idea, a business challenge, or a project in mind? Let's turn it into a powerful digital solution.</p>
+      <div class="hero-ctas center">
+        <a href="#contact" class="btn btn-primary">Start Your Project</a>
+        <a href="#contact" class="btn btn-ghost">Contact Our Team</a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="page" id="route-about" data-page="about">
+  <section class="section page-hero">
+    <div class="container reveal">
+      <p class="eyebrow center">ABOUT US</p>
+      <h1 class="section-title center">COMPANY OVERVIEW</h1>
+      <p class="section-sub center">LexionTech is a technology and digital solutions company helping businesses establish, manage, automate, and grow their digital presence. We don't just build websites — we build digital experiences and technology solutions that help businesses grow.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container about-grid reveal">
+      <div class="about-card glass">
+        <h3>Our Mission</h3>
+        <p>To empower businesses through innovative technology, creative digital solutions, and reliable infrastructure.</p>
+      </div>
+      <div class="about-card glass">
+        <h3>Our Vision</h3>
+        <p>To become a trusted technology partner for businesses by making digital transformation accessible, scalable, and impactful.</p>
+      </div>
+      <div class="about-card glass">
+        <h3>Our Values</h3>
+        <p>Accountability, craftsmanship, and growth — for our clients and for our team, in equal measure.</p>
+      </div>
+      <div class="about-card glass">
+        <h3>What Makes Us Different</h3>
+        <p>Software, web, infrastructure, creative and marketing under one accountable roof — no handoffs, no guesswork.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section founders-section">
+    <div class="container">
+      <p class="eyebrow center reveal">LEADERSHIP</p>
+      <h2 class="section-title center reveal">FOUNDER &amp; CO-FOUNDER</h2>
+      <div class="founders-grid reveal">
+        <div class="founder-card glass">
+          <div class="founder-photo">SK</div>
+          <h3>SANJAY</h3>
+          <p class="founder-role">Founder — LexionTech Solution</p>
+          <p class="founder-bio">Placeholder professional introduction — replace with Sanjay's bio.</p>
+          <a href="https://www.linkedin.com/in/sanjayarumugam/" target="_blank" rel="noopener noreferrer" class="founder-link">LinkedIn Profile →</a>
+        </div>
+        <div class="founder-card glass">
+          <div class="founder-photo">PB</div>
+          <h3>PRABANJAN</h3>
+          <p class="founder-role">Co-Founder — LexionTech Solution</p>
+          <p class="founder-bio">Placeholder professional introduction — replace with Prabanjan's bio.</p>
+          <a href="https://www.linkedin.com/in/prabanjan-r/" target="_blank" rel="noopener noreferrer" class="founder-link">LinkedIn Profile →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ========== SERVICES (detail) ========== -->
+<section class="page" id="route-services" data-page="services">
+  <section class="section page-hero">
+    <div class="container reveal">
+      <p class="eyebrow center">WHAT WE DO</p>
+      <h1 class="section-title center">SERVICES, IN DETAIL</h1>
+      <p class="section-sub center">Select a service to expand its overview, process, and relevant technology stack.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="services-detail reveal" id="servicesDetail"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="page" id="route-contact" data-page="contact">
+  <section class="section page-hero">
+    <div class="container reveal">
+      <p class="eyebrow center">GET IN TOUCH</p>
+      <h1 class="section-title center">LET'S START A CONVERSATION</h1>
+      <p class="section-sub center">Tell us about your project — we'll get back to you shortly.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact-grid reveal">
+      <form class="contact-form glass" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" required>
+            <span class="field-error" data-for="fullName"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+            <span class="field-error" data-for="email"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+            <span class="field-error" data-for="phone"></span>
+          </div>
+          <div class="field">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company">
+            <span class="field-error" data-for="company"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="serviceTrigger" id="serviceLabel">Service Required</label>
+            <div class="dd" id="serviceDd">
+              <select class="native" id="serviceRequired" name="serviceRequired" tabindex="-1" aria-hidden="true">
+                <option value="">Select a service</option>
+              </select>
+              <button type="button" class="trigger" id="serviceTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="serviceLabel">
+                <span class="badge" id="serviceBadge">🧩</span>
+                <span class="tx ph" id="serviceTx"><span class="t">Select a service</span><span class="d">Choose what you're looking for</span></span>
+                <span class="clear" id="serviceClear" role="button" tabindex="-1" aria-label="Clear selection">✕</span>
+                <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg>
+              </button>
+              <div class="menu" id="serviceMenu">
+                <div class="searchrow"><input class="search" id="serviceSearch" type="text" placeholder="Search services…" autocomplete="off" aria-label="Search services"></div>
+                <div class="scroll" id="serviceList" role="listbox" aria-labelledby="serviceLabel" data-lenis-prevent></div>
+                <div class="foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="budget">Project Budget</label>
+            <input type="text" id="budget" name="budget" placeholder="e.g. ₹50,000 – ₹1,00,000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Project Description *</label>
+          <textarea id="description" name="description" rows="5" required></textarea>
+          <span class="field-error" data-for="description"></span>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Send Enquiry</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="scrim" id="serviceScrim" aria-hidden="true"></div>
+      <div class="contact-side">
+        <div class="contact-info-card glass">
+          <h3>Contact Details</h3>
+          <p><strong>Location</strong><br>Coimbatore, Tamil Nadu, India</p>
+          <p><strong>Email</strong><br><span class="config-placeholder">[email protected]</span></p>
+          <p><strong>Phone</strong><br><span class="config-placeholder">[phone not configured]</span></p>
+          <div class="social-row">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">IN</a>
+            <a href="#" aria-label="Facebook">FB</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.png" alt="LexionTech logo" class="brand-logo">
+      <p class="footer-tagline">BRANDING | MARKETING | GROWING</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col" id="footerServices">
+      <h4>Services</h4>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Coimbatore, Tamil Nadu, India</p>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="LinkedIn">IN</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 LexionTech Solution. All Rights Reserved.</div>
+</footer>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/enhance.js"></script>
+</body>
+</html>
