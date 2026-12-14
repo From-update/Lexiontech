@@ -1,0 +1,32 @@
+export const PRODUCTS = [
+  {
+    id: 'food-operations-analytics',
+    number: '01',
+    category: 'OPERATIONS & ANALYTICS',
+    title: 'Operations and Data Analytics',
+    description: 'A comprehensive platform for inventory management, procurement, vendor operations and expenditure analytics.',
+    image: '/assets/products/food-operations.png',
+    imageAlt: 'Operations and Data Analytics product dashboard',
+    features: ['Inventory management', 'Procurement', 'Vendor operations', 'Expenditure analytics'],
+  },
+  {
+    id: 'ai-operations-assistant',
+    number: '02',
+    category: 'AI OPERATIONS',
+    title: 'AI Operations Assistant',
+    description: 'An intelligent operations platform bringing together centralized data, AI assistance, operational monitoring and insights.',
+    image: '/assets/products/ai-operations.png',
+    imageAlt: 'AI Operations Assistant product interface',
+    features: ['Centralized data', 'AI assistance', 'Operational monitoring', 'Insights'],
+  },
+  {
+    id: 'task-workflow-management',
+    number: '03',
+    category: 'TEAM PRODUCTIVITY',
+    title: 'Task & Workflow Management',
+    description: 'A collaborative productivity platform for task assignments, team coordination, workflow tracking and approval management.',
+    image: '/assets/products/task-workflow.png',
+    imageAlt: 'Task & Workflow Management product interface',
+    features: ['Task assignments', 'Team coordination', 'Workflow tracking', 'Approval management'],
+  },
+]

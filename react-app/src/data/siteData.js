@@ -2,7 +2,7 @@
 
 // One simple line-icon (SVG path data, 24x24 viewBox) per service — gives each
 // card its own visual identity without extra icon-font dependencies.
-const SERVICE_ICONS = {
+export const SERVICE_ICONS = {
   "saas-products": '<path d="M4 7a4 4 0 0 1 4-4h5l7 7v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7Z"/><path d="M13 3v6h6"/>',
   "ai-solutions": '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M21 12h-2.4M5.4 12H3M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7M18.4 18.4l-1.7-1.7M7.3 7.3 5.6 5.6"/>',
   "cloud-hosting": '<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A5.5 5.5 0 0 1 17.2 9.1 4 4 0 0 1 17 18H7Z"/>',
@@ -17,7 +17,7 @@ const SERVICE_ICONS = {
   "digital-marketing": '<path d="M4 19.5h16M6.5 16v-4.5M12 16V8M17.5 16V5"/><path d="m5 8 5-3 4 2 5-4M16 3h3v3"/>'
 };
 
-const SERVICES = [
+export const SERVICES = [
   {
     id: "saas-products",
     code: "01",
@@ -152,7 +152,7 @@ const SERVICES = [
   }
 ];
 
-const TECH_ICONS = {
+export const TECH_ICONS = {
   "React": '<circle cx="12" cy="12" r="2.1" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/>',
   "TypeScript": '<rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 11.5h5M10 11.5v6.5M14.2 16.8c.5.7 1.3 1.1 2.2 1.1 1.2 0 2-.6 2-1.5 0-1-.7-1.4-1.9-1.8-.9-.3-1.7-.7-1.7-1.7 0-.9.8-1.5 1.8-1.5.8 0 1.4.3 1.9.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   "JavaScript": '<rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 11.5v4.8c0 1.1-.6 1.7-1.6 1.7-.7 0-1.3-.3-1.7-.9M13.8 16.8c.5.7 1.3 1.1 2.2 1.1 1.2 0 2-.6 2-1.5 0-1-.7-1.4-1.9-1.8-.9-.3-1.7-.7-1.7-1.7 0-.9.8-1.5 1.8-1.5.8 0 1.4.3 1.9.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
@@ -180,7 +180,7 @@ const TECH_ICONS = {
   "Analytics": '<path d="M4 19.5h16M6.5 16v-4.5M12 16V8M17.5 16V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="5" r="1.4" fill="currentColor"/>'
 };
 
-const TECH_GROUPS = [
+export const TECH_GROUPS = [
   { label: "Frontend", items: ["React", "TypeScript", "JavaScript", "HTML", "CSS"] },
   { label: "Backend", items: ["Node.js", "Java", "Python", "PHP"] },
   { label: "Database", items: ["PostgreSQL", "MongoDB", "MySQL"] },
@@ -189,7 +189,7 @@ const TECH_GROUPS = [
   { label: "Marketing", items: ["Google Ads", "Meta Ads", "SEO", "Analytics"] }
 ];
 
-const PROCESS_STEPS = [
+export const PROCESS_STEPS = [
   { num: "01", title: "Discover", desc: "Understand the business and requirements." },
   { num: "02", title: "Strategize", desc: "Plan the best technology and creative solution." },
   { num: "03", title: "Design", desc: "Create the UI/UX and visual experience." },
@@ -199,7 +199,7 @@ const PROCESS_STEPS = [
 ];
 
 // Placeholder project cards — clearly marked as sample, swap in real case studies.
-const PORTFOLIO_SAMPLE = [
+export const PORTFOLIO_SAMPLE = [
   { cat: "Web Development", name: "Project name — sample", desc: "Placeholder project card. Replace with a real case study once available.", tags: ["React", "Node.js"] },
   { cat: "Software", name: "Project name — sample", desc: "Placeholder project card. Replace with a real case study once available.", tags: ["Python", "PostgreSQL"] },
   { cat: "Branding & Design", name: "Project name — sample", desc: "Placeholder project card. Replace with a real case study once available.", tags: ["Figma", "Illustrator"] }
