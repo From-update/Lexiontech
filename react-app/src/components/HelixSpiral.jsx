@@ -6,6 +6,7 @@ const TAU = Math.PI * 2
 const MOBILE_BREAKPOINT = 768
 const MAX_RUNG_COUNT = 100
 const PARTICLE_COUNT = 20
+const FRAME_INTERVAL = 1000 / 30
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value))
@@ -57,6 +58,7 @@ export default function HelixSpiral({
     let pointerY = 0
     let rotation = 0
     let lastTimestamp = 0
+    let lastRenderTimestamp = 0
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
 
     const resizeCanvas = () => {
@@ -237,12 +239,16 @@ export default function HelixSpiral({
 
     const animate = (timestamp) => {
       if (!running) return
-      drawFrame(timestamp)
+      if (timestamp - lastRenderTimestamp >= FRAME_INTERVAL) {
+        drawFrame(timestamp)
+        lastRenderTimestamp = timestamp
+      }
       frameId = requestAnimationFrame(animate)
     }
     const startAnimation = () => {
       if (prefersReducedMotion || !inView || !tabVisible || running) return
       running = true
+      lastRenderTimestamp = 0
       frameId = requestAnimationFrame(animate)
     }
     const stopAnimation = () => {

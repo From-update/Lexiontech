@@ -1,5 +1,6 @@
 import { createElement, useEffect, useRef } from 'react'
 import { BrainCircuit, Boxes, ChartNoAxesCombined, Workflow } from 'lucide-react'
+import HelixSpiral from './HelixSpiral.jsx'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 
 const orbitItems = [
@@ -59,13 +60,7 @@ export default function ProductsHeroScene() {
       <div className="products-orbit products-orbit-two" />
       <div className="products-orbit products-orbit-three" />
       <div className="products-orbit-core">
-        <div className="products-cube">
-          {['front', 'back', 'right', 'left', 'top', 'bottom'].map((side) => (
-            <div className={`products-cube-face products-cube-face-${side}`} key={side}>
-              {side === 'front' && <img src="/assets/logo-mark.png" alt="" />}
-            </div>
-          ))}
-        </div>
+        <HelixSpiral className="products-hero-helix" />
       </div>
       {orbitItems.map(({ className, Icon, label }) => (
         <div className={`products-orbit-item ${className}`} key={className}>

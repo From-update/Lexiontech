@@ -141,11 +141,11 @@
 
 .contact-main-section{position:relative;padding:104px 0 90px}
 .contact-section-heading{max-width:690px;margin:0 0 38px}
-.contact-section-heading h2,.contact-network-copy h2{
+.contact-section-heading h2{
   margin:0;font-size:clamp(2.1rem,4vw,3.8rem);font-weight:730;
   line-height:1.04;letter-spacing:-.06em;text-wrap:balance
 }
-.contact-section-heading h2 span,.contact-network-copy h2 span,.contact-final-cta h2 span{
+.contact-section-heading h2 span,.contact-final-cta h2 span{
   background:linear-gradient(100deg,#e58bff,#bb53e9 52%,#8c78ff);
   background-clip:text;-webkit-background-clip:text;color:transparent
 }
@@ -266,35 +266,6 @@
 }
 .contact-social-block .social-row a:hover{color:#fff;border-color:#d94fd9;background:rgba(171,44,179,.34)}
 
-.contact-network-section{
-  position:relative;display:grid;min-height:390px;grid-template-columns:.8fr 1.2fr;
-  align-items:center;gap:40px;padding:72px max(28px,calc((100vw - 1260px)/2));
-  overflow:hidden;isolation:isolate;border-top:1px solid rgba(214,176,255,.08);border-bottom:1px solid rgba(214,176,255,.08);
-  background:radial-gradient(ellipse at 72% 48%,rgba(107,43,168,.16),transparent 60%),rgba(12,7,18,.45)
-}
-.contact-network-copy{position:relative;z-index:2;max-width:450px}
-.contact-network-copy h2{font-size:clamp(2rem,3.6vw,3.2rem)}
-.contact-network-copy > p:last-child{max-width:390px;margin:17px 0 0;color:var(--contact-muted);font-size:.94rem;line-height:1.7}
-.contact-network-backdrop{
-  position:absolute;top:0;right:0;bottom:0;z-index:-1;width:58%;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 50%,rgba(168,85,247,.18),transparent 72%)
-}
-.contact-network-backdrop::before,.contact-network-backdrop::after{
-  position:absolute;top:50%;left:50%;width:82%;height:38%;border:1px solid rgba(175,87,255,.17);
-  border-radius:50%;content:"";transform:translate(-50%,-50%) rotate(-12deg)
-}
-.contact-network-backdrop::after{
-  width:67%;height:66%;border-color:rgba(222,76,238,.12);transform:translate(-50%,-50%) rotate(54deg)
-}
-.contact-network-orbit-one,.contact-network-orbit-two{
-  position:absolute;top:50%;left:50%;width:77%;height:45%;border:1px solid rgba(158,112,255,.1);
-  border-radius:50%;transform:translate(-50%,-50%) rotate(67deg)
-}
-.contact-network-orbit-dot{
-  position:absolute;top:74%;left:3%;width:40px;height:40px;border:1px solid rgba(219,70,230,.38);
-  border-radius:50%;box-shadow:0 0 16px rgba(192,38,211,.08)
-}
-.contact-network-helix{z-index:0}
 .contact-final-cta{position:relative;padding:105px 0 120px;overflow:hidden}
 .contact-final-cta .contact-shell{position:relative;display:flex;justify-content:center}
 .contact-final-cta-content{position:relative;z-index:2;max-width:750px;text-align:center}
@@ -326,7 +297,6 @@
   .contact-info-list{grid-template-columns:1fr}
   .contact-info-tile{min-height:unset;flex-direction:row;align-items:flex-start}
   .contact-info-tile > div{padding-top:2px}
-  .contact-network-section{grid-template-columns:.9fr 1.1fr;gap:22px}
 }
 @media (max-width:760px){
   .contact-shell{width:min(calc(100% - 38px),620px)}
@@ -346,12 +316,6 @@
   .contact-content-grid{grid-template-columns:1fr;gap:20px}
   .contact-info-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .contact-info-tile{min-height:134px;flex-direction:column}
-  .contact-network-section{grid-template-columns:1fr;gap:10px;padding:62px 24px}
-  .contact-network-copy{max-width:620px;margin-inline:auto;text-align:center}
-  .contact-network-copy .contact-eyebrow{justify-content:center}
-  .contact-network-copy > p:last-child{margin-inline:auto}
-  .contact-network-backdrop{width:100%;opacity:.6}
-  .contact-network-orbit-dot{left:10%}
   .contact-final-cta{padding:82px 0 95px}
 }
 @media (max-width:520px){
@@ -372,9 +336,7 @@
   .contact-info-panel{padding:21px 17px}
   .contact-info-list{grid-template-columns:1fr}
   .contact-info-tile{min-height:unset;flex-direction:row;padding:15px}
-  .contact-network-section{padding:55px 16px}
-  .contact-network-copy h2{font-size:2rem}
-  .contact-network-orbit-dot{top:68%;left:7%;width:32px;height:32px}
+
   .contact-final-cta{padding:68px 0 80px}
   .contact-final-cta h2{font-size:clamp(2.5rem,11vw,3.8rem)}
 }

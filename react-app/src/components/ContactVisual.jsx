@@ -60,6 +60,14 @@ export default function ContactVisual() {
     renderer.domElement.setAttribute('aria-hidden', 'true')
     host.appendChild(renderer.domElement)
 
+    const frameInterval = 1000 / 30
+    let frame = 0
+    let running = false
+    let inView = false
+    let tabVisible = document.visibilityState === 'visible'
+    let contextLost = false
+    let lastRenderTime = 0
+
     const root = new THREE.Group()
     scene.add(root)
     scene.add(new THREE.AmbientLight(0xcbb2ff, 1.1))
@@ -159,8 +167,15 @@ export default function ContactVisual() {
       pointer.x = 0
       pointer.y = 0
     }
+    const stopAnimation = () => {
+      running = false
+      cancelAnimationFrame(frame)
+      frame = 0
+    }
     const onContextLost = (event) => {
       event.preventDefault()
+      contextLost = true
+      stopAnimation()
       setWebglUnavailable(true)
     }
     host.addEventListener('pointermove', onPointerMove)
@@ -181,9 +196,11 @@ export default function ContactVisual() {
     if (!resizeObserver) window.addEventListener('resize', onWindowResize)
     resize()
 
-    let frame = 0
     const animate = (time) => {
+      if (!running) return
       frame = requestAnimationFrame(animate)
+      if (time - lastRenderTime < frameInterval) return
+      lastRenderTime = time
       const elapsed = time * 0.00016
       if (!reducedMotion) {
         const targetRotationY = pointer.x + Math.sin(elapsed * 0.45) * 0.08
@@ -201,12 +218,35 @@ export default function ContactVisual() {
       }
       renderer.render(scene, camera)
     }
+    const startAnimation = () => {
+      if (reducedMotion || contextLost || !inView || !tabVisible || running) return
+      running = true
+      lastRenderTime = 0
+      frame = requestAnimationFrame(animate)
+    }
+    const onVisibilityChange = () => {
+      tabVisible = document.visibilityState === 'visible'
+      if (tabVisible) startAnimation()
+      else stopAnimation()
+    }
+    const intersectionObserver = typeof IntersectionObserver === 'undefined'
+      ? null
+      : new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting
+        if (inView) startAnimation()
+        else stopAnimation()
+      })
+    if (intersectionObserver) intersectionObserver.observe(host)
+    else inView = true
+    document.addEventListener('visibilitychange', onVisibilityChange)
     if (reducedMotion) renderer.render(scene, camera)
-    else frame = requestAnimationFrame(animate)
+    else startAnimation()
 
     return () => {
-      cancelAnimationFrame(frame)
+      stopAnimation()
       resizeObserver?.disconnect()
+      intersectionObserver?.disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('resize', onWindowResize)
       host.removeEventListener('pointermove', onPointerMove)
       host.removeEventListener('pointerleave', resetPointer)

@@ -9,7 +9,6 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import Reveal from '../components/Reveal.jsx'
-import HelixSpiral from '../components/HelixSpiral.jsx'
 import ServicePicker from '../components/ServicePicker.jsx'
 import SocialLinks from '../components/SocialLinks.jsx'
 import {
@@ -208,24 +207,6 @@ function ContactInfoCard({ icon: Icon, label, children, className = '' }) {
   )
 }
 
-function ConnectionNetwork() {
-  return (
-    <section className="contact-network-section">
-      <Reveal className="contact-network-copy">
-        <p className="contact-eyebrow"><span /> CONNECTED BY DESIGN</p>
-        <h2>Ideas connect.<br /><span>Possibilities multiply.</span></h2>
-        <p>Like strands in a network, people, creativity and technology come together to turn your next idea into momentum.</p>
-      </Reveal>
-      <div className="contact-network-backdrop" aria-hidden="true">
-        <span className="contact-network-orbit-one" />
-        <span className="contact-network-orbit-two" />
-        <span className="contact-network-orbit-dot" />
-      </div>
-      <HelixSpiral className="contact-network-helix" />
-    </section>
-  )
-}
-
 export default function ContactSection() {
   return (
     <>
@@ -269,8 +250,6 @@ export default function ContactSection() {
           </div>
         </div>
       </section>
-
-      <ConnectionNetwork />
 
       <section className="contact-final-cta">
         <div className="contact-shell">
