@@ -94,7 +94,7 @@ export default function Products() {
             <p className="products-eyebrow"><span /> YOUR NEXT IDEA STARTS HERE</p>
             <h2>Have a Vision?<br /><span>Let&apos;s Build It.</span></h2>
             <p>From intelligent automation to powerful digital platforms, let&apos;s turn your next idea into something exceptional.</p>
-            <Link to="/contact" className="btn btn-primary">
+            <Link to="/contact#contact-form" className="btn btn-primary">
               Start a Project <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </Reveal>

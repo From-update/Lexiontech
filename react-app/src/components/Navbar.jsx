@@ -32,7 +32,7 @@ export default function Navbar() {
             </NavLink>
           ))}
         </nav>
-        <Link to="/contact" className="nav-cta">Start a Project</Link>
+        <Link to="/contact#contact-form" className="nav-cta">Start a Project</Link>
         <button
           type="button"
           className={`nav-burger${menuOpen ? ' open' : ''}`}

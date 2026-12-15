@@ -77,7 +77,7 @@ export default function Hero() {
         </p>
         <div className="hero-ctas">
           <Link to="/#services" className="btn btn-primary">Explore Our Services</Link>
-          <Link to="/contact" className="btn btn-ghost">Start Your Project</Link>
+          <Link to="/contact#contact-form" className="btn btn-ghost">Start Your Project</Link>
         </div>
         <p className="hero-trust-note">From first idea to reliable infrastructure.</p>
       </Reveal>

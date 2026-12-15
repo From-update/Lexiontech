@@ -5,9 +5,11 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react'
+import { WhatsAppIcon } from './SocialLinks.jsx'
 import {
   COMPANY_EMAIL,
   COMPANY_LOCATION,
+  COMPANY_MAPS_URL,
   COMPANY_PHONES,
   GOOGLE_PROFILE_URL,
   SOCIAL_LINKS,
@@ -22,6 +24,8 @@ const quickLinks = [
 ]
 
 function SocialIcon({ label, mark }) {
+  if (label === 'WhatsApp') return <WhatsAppIcon className="footer-social-icon" />
+
   const icon = {
     LinkedIn: <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01Z" />,
     Instagram: (
@@ -76,6 +80,13 @@ export default function Footer() {
                 )
               })}
             </div>
+            <div className="footer-msme-registration" aria-label="MSME registered, UDYAM-TN-03-0265138">
+              <img src="/assets/clients/msme-logo.png" alt="Ministry of MSME, Government of India" />
+              <div>
+                <span>MSME Registered</span>
+                <strong>UDYAM-TN-03-0265138</strong>
+              </div>
+            </div>
           </div>
           <nav className="footer-col footer-links" aria-label="Quick links">
             <h4>Quick Links</h4>
@@ -88,7 +99,7 @@ export default function Footer() {
           </nav>
           <div className="footer-col footer-contact">
             <h4>Get in Touch</h4>
-            <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+            <a href={COMPANY_MAPS_URL} target="_blank" rel="noopener noreferrer">
               <MapPin size={18} aria-hidden="true" />
               <span>{COMPANY_LOCATION}</span>
             </a>
@@ -98,7 +109,9 @@ export default function Footer() {
             </a>
             {COMPANY_PHONES.map((phone) => (
               <a href={phone.href} key={phone.name}>
-                <Phone size={18} aria-hidden="true" />
+                {phone.name === 'WhatsApp'
+                  ? <WhatsAppIcon className="footer-contact-whatsapp" />
+                  : <Phone size={18} aria-hidden="true" />}
                 <span>{phone.name}: {phone.number}</span>
               </a>
             ))}

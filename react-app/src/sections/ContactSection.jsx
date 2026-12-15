@@ -14,8 +14,8 @@ import SocialLinks from '../components/SocialLinks.jsx'
 import {
   COMPANY_EMAIL,
   COMPANY_LOCATION,
+  COMPANY_MAPS_URL,
   COMPANY_PHONES,
-  GOOGLE_PROFILE_URL,
 } from '../data/contact.js'
 
 const initialForm = {
@@ -236,7 +236,7 @@ export default function ContactSection() {
                   ))}
                 </ContactInfoCard>
                 <ContactInfoCard icon={MapPin} label="OFFICE LOCATION" className="contact-info-location">
-                  <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">{COMPANY_LOCATION}</a>
+                  <a href={COMPANY_MAPS_URL} target="_blank" rel="noopener noreferrer">{COMPANY_LOCATION}</a>
                 </ContactInfoCard>
                 <ContactInfoCard icon={Clock3} label="BUSINESS HOURS" className="contact-info-hours">
                   <p>Contact us to coordinate a time to talk.</p>

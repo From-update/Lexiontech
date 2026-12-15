@@ -71,6 +71,16 @@ button:focus-visible{outline:2px solid var(--primary-light);outline-offset:4px}
   box-shadow:0 0 24px rgba(175,55,255,.38)
 }
 .footer-social-icon{display:block;width:19px;height:19px;fill:currentColor}
+.footer-contact-whatsapp{display:block;width:18px;height:18px;flex:none;margin-top:2px;fill:currentColor;color:#d05aff}
+.footer-msme-registration{
+  display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;
+  margin-top:23px;padding:10px 13px;border:1px solid rgba(190,95,255,.25);
+  border-radius:13px;background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.025))
+}
+.footer-msme-registration img{display:block;width:91px;height:44px;flex:none;object-fit:contain}
+.footer-msme-registration div{display:grid;gap:4px;min-width:0}
+.footer-msme-registration span{color:#c9b8d6;font-size:.66rem;font-weight:700;letter-spacing:1.15px;text-transform:uppercase}
+.footer-msme-registration strong{color:#f3eafa;font-size:.78rem;font-weight:650;letter-spacing:.015em}
 .footer-col h4{
   display:flex;align-items:center;gap:13px;margin:0 0 23px;color:#fff;
   font-size:1.06rem;font-weight:650;letter-spacing:.01em

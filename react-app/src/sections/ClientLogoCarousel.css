@@ -1,0 +1,39 @@
+.client-logos-section{
+  position:relative;padding:68px 0 82px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(16,10,26,.42),rgba(22,10,33,.72),rgba(12,7,19,.4))
+}
+.client-logos-section .section-title{margin-bottom:12px}
+.client-logos-section .section-sub{max-width:650px;margin:0 auto}
+.client-logo-window{margin-top:34px;overflow:hidden}
+.client-logo-track{
+  display:flex;width:max-content;animation:client-logo-marquee 34s linear infinite;
+  will-change:transform
+}
+.client-logo-window:hover .client-logo-track,
+.client-logo-window:focus-within .client-logo-track{animation-play-state:paused}
+.client-logo-group{display:flex;flex:none;align-items:center;gap:18px;padding:8px 9px}
+.client-logo-card{
+  display:flex;width:220px;height:126px;flex:none;align-items:center;justify-content:center;overflow:hidden;
+  padding:14px;border:0;border-radius:20px;background:transparent;
+  transition:transform .28s ease
+}
+.client-logo-card:hover{transform:translateY(-4px)}
+.client-logo-card img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.42)) drop-shadow(0 0 10px rgba(190,95,255,.12)) drop-shadow(0 0 2px rgba(255,255,255,.25));
+  transition:transform .28s ease
+}
+.client-logo-card:hover img{transform:scale(1.05)}
+@keyframes client-logo-marquee{to{transform:translateX(-50%)}}
+@media (max-width:760px){
+  .client-logos-section{padding:55px 0 66px}
+  .client-logo-window{margin-top:25px}
+  .client-logo-group{gap:12px;padding-inline:6px}
+  .client-logo-card{width:184px;height:108px;padding:12px;border-radius:16px}
+  .client-logo-track{animation-duration:30s}
+}
+@media (prefers-reduced-motion:reduce){
+  .client-logo-window{overflow-x:auto;scrollbar-color:rgba(196,116,255,.55) rgba(255,255,255,.06);scrollbar-width:thin}
+  .client-logo-track{animation:none;will-change:auto}
+  .client-logo-card,.client-logo-card img{transition:none}
+}

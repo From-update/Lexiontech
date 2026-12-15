@@ -79,20 +79,52 @@ export default function MainLayout() {
   }, [entered, reducedMotion])
 
   useEffect(() => {
-    let frame = requestAnimationFrame(() => {
-      if (location.hash) {
-        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
-        if (target) lenisRef.current?.scrollTo(target, { offset: -80, immediate: true })
-        else lenisRef.current?.scrollTo(0, { immediate: true })
-      } else {
-        lenisRef.current?.scrollTo(0, { immediate: true })
+    let frame = 0
+    let fallbackTimer
+    let observer
+    const targetId = location.hash ? decodeURIComponent(location.hash.slice(1)) : null
+    const scrollToTarget = () => {
+      const target = targetId ? document.getElementById(targetId) : null
+      if (targetId && !target) return false
+
+      const top = target
+        ? Math.max(0, window.scrollY + target.getBoundingClientRect().top - 80)
+        : 0
+      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' })
+      if (observer) observer.disconnect()
+      window.clearTimeout(fallbackTimer)
+      return true
+    }
+
+    frame = requestAnimationFrame(() => {
+      if (scrollToTarget()) {
+        window.dispatchEvent(new CustomEvent('route:changed', {
+          detail: { route: location.pathname },
+        }))
+        return
       }
+
+      observer = new MutationObserver(() => {
+        scrollToTarget()
+      })
+      observer.observe(document.getElementById('main-content') || document.body, {
+        childList: true,
+        subtree: true,
+      })
+      fallbackTimer = window.setTimeout(() => {
+        if (observer) observer.disconnect()
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+      }, 5000)
       window.dispatchEvent(new CustomEvent('route:changed', {
         detail: { route: location.pathname },
       }))
     })
-    return () => cancelAnimationFrame(frame)
-  }, [location.pathname, location.hash])
+    return () => {
+      cancelAnimationFrame(frame)
+      if (observer) observer.disconnect()
+      window.clearTimeout(fallbackTimer)
+    }
+  }, [location.pathname, location.hash, entered, reducedMotion])
 
   const scrollToTop = useCallback(() => {
     if (lenisRef.current && !reducedMotion) {

@@ -264,6 +264,7 @@
   display:grid;width:36px;height:36px;place-items:center;margin:0;border-color:rgba(190,95,255,.3);
   border-radius:50%;color:#e7d6f4;background:rgba(129,48,175,.12)
 }
+.contact-social-block .social-row a svg{width:19px;height:19px;fill:currentColor}
 .contact-social-block .social-row a:hover{color:#fff;border-color:#d94fd9;background:rgba(171,44,179,.34)}
 
 .contact-final-cta{position:relative;padding:105px 0 120px;overflow:hidden}

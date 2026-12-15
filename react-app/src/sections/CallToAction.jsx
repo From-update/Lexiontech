@@ -12,7 +12,7 @@ export default function CallToAction() {
           Have an idea, a business challenge, or a project in mind? Let&apos;s turn it into a powerful digital solution.
         </p>
         <div className="hero-ctas center">
-          <Link to="/contact" className="btn btn-primary">Start Your Project</Link>
+          <Link to="/contact#contact-form" className="btn btn-primary">Start Your Project</Link>
           <Link to="/contact" className="btn btn-ghost">Contact Our Team</Link>
         </div>
       </div>

@@ -106,7 +106,7 @@ export default function About() {
               <Link to="/about#about-story" className="btn btn-primary">
                 Explore Our Journey <span aria-hidden="true">→</span>
               </Link>
-              <Link to="/contact" className="btn btn-ghost">Start a Project</Link>
+              <Link to="/contact#contact-form" className="btn btn-ghost">Start a Project</Link>
             </div>
           </Reveal>
           <ul className="about-capabilities" aria-label="Technology capabilities">
@@ -190,7 +190,7 @@ export default function About() {
               LET&apos;S BUILD<br /><span className="grad-text">WHAT&apos;S NEXT.</span>
             </h2>
             <p>Have an idea or a business challenge? Let&apos;s create something meaningful together.</p>
-            <Link to="/contact" className="btn btn-primary">
+            <Link to="/contact#contact-form" className="btn btn-primary">
               Start a Project <span aria-hidden="true">→</span>
             </Link>
           </Reveal>
