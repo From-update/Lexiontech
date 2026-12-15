@@ -7,7 +7,7 @@ const founders = [
     name: 'SANJAY',
     photo: '/assets/sanjay-profile.png',
     role: 'Founder — LexionTech Solution',
-    bio: 'Leads product and technology direction, placeholder bio — add a short professional introduction here.',
+    bio: 'Leads technology, product development and innovation at LexionTech, building scalable software, AI-powered solutions and modern web and mobile applications to solve business challenges and drive digital growth.',
     url: 'https://www.linkedin.com/in/sanjayarumugam/',
   },
   {
@@ -15,7 +15,7 @@ const founders = [
     name: 'PRABANJAN',
     photo: '/assets/prabanjan-profile.png',
     role: 'Co-Founder — LexionTech Solution',
-    bio: 'Leads delivery and client partnerships, placeholder bio — add a short professional introduction here.',
+    bio: 'Leads client partnerships and project delivery at LexionTech, combining technical expertise, business strategy and team leadership to deliver impactful digital solutions and drive business growth.',
     url: 'https://www.linkedin.com/in/prabanjan-r/',
   },
 ]
