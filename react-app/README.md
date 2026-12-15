@@ -34,9 +34,9 @@ Create a Google App Password for the sending account with two-step verification 
 
 ## Production runtime
 
-This app now requires a Node.js 20+ host that can run `npm start`; a static-only deployment of `dist/` cannot deliver contact email. Build with `npm run build`, then start the server with `npm start`. The Express server serves the Vite build and handles `/api/contact`.
+The app can run on a Node.js host with `npm start`, which serves the Vite build and handles `/api/contact`. On Vercel, `api/contact.js` exposes the same validated contact endpoint as a serverless function; Vercel builds it alongside the Vite frontend.
 
-Production hosting details and SMTP credentials are not present in this workspace, so the production deployment and real inbox delivery still need to be configured and verified on the hosting provider.
+Configure `SMTP_USER` and `SMTP_PASS` as server-side environment variables in the production host to enable email delivery. For Vercel, add them in the project settings and redeploy. Optional SMTP connection settings are documented above. Without SMTP credentials, the endpoint responds with a JSON service-unavailable error rather than reporting a false success.
 
 ## Routes
 

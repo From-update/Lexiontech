@@ -22,6 +22,7 @@ export function createContactApp({
 } = {}) {
   const app = express()
   const trustedProxyHops = process.env.TRUST_PROXY_HOPS
+    ?? (process.env.VERCEL ? '1' : undefined)
   if (trustedProxyHops !== undefined) {
     const hops = Number(trustedProxyHops)
     if (!Number.isInteger(hops) || hops < 0) {

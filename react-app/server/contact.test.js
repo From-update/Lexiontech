@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createContactApp } from './app.js'
 import { CONTACT_RECIPIENT } from './contact.js'
+import vercelContactHandler from '../api/contact.js'
 
 const validSubmission = {
   fullName: 'Alex Example',
@@ -185,5 +186,19 @@ test('unconfigured SMTP returns service unavailable rather than a false success'
     })
     assert.equal(response.status, 503)
     assert.equal((await response.json()).error.includes('not configured'), true)
+  })
+})
+
+test('Vercel contact function returns JSON for invalid submissions', async () => {
+  await withServer(vercelContactHandler, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/contact`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({}),
+    })
+
+    assert.equal(response.status, 400)
+    assert.match(response.headers.get('content-type'), /application\/json/)
+    assert.equal(typeof (await response.json()).error, 'string')
   })
 })
