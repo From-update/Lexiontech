@@ -97,9 +97,9 @@ export default function ServicesEcosystem({ services, activeId, onSelectService 
 
     const computeMetrics = () => {
       const tablet = width < 1040
-      const cardHalfW = tablet ? 72 : 84
-      const rx = Math.min(516, Math.max(295, width * 0.5 - cardHalfW - 16))
-      const ry = tablet ? 162 : 182
+      const cardHalfW = tablet ? 68 : 84
+      const rx = Math.min(516, Math.max(295, width * 0.5 - cardHalfW - 14))
+      const ry = tablet ? 170 : 182
       const cx = width * 0.5
       const cy = height * 0.49
       return { tablet, rx, ry, cx, cy }
@@ -395,8 +395,9 @@ export default function ServicesEcosystem({ services, activeId, onSelectService 
               key={service.id}
               ref={(element) => { cardRefs.current[service.id] = element }}
               className={`services-orbit-card${isHovered ? ' is-hovered' : ''}${isSelected ? ' is-selected' : ''}`}
-              aria-label={`Explore ${service.title}`}
-              aria-pressed={isSelected}
+              aria-label={`View details for ${service.title}`}
+              aria-haspopup="dialog"
+              aria-expanded={isSelected}
               onPointerEnter={() => setHoveredId(service.id)}
               onPointerLeave={() => setHoveredId((current) => (current === service.id ? null : current))}
               onFocus={() => setHoveredId(service.id)}
@@ -416,6 +417,7 @@ export default function ServicesEcosystem({ services, activeId, onSelectService 
                   </svg>
                 </span>
                 <span className="services-orbit-card-title">{service.title}</span>
+                <span className="services-orbit-card-arrow" aria-hidden="true">→</span>
               </motion.span>
             </button>
           )
