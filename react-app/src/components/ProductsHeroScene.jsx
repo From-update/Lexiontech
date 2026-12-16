@@ -22,29 +22,48 @@ export default function ProductsHeroScene() {
     let frame = 0
     let pointerX = 0
     let pointerY = 0
+    let cachedBounds = null
+    let boundsDirty = true
+
+    const refreshBounds = () => {
+      cachedBounds = scene.getBoundingClientRect()
+      boundsDirty = false
+    }
+
+    const markDirty = () => {
+      boundsDirty = true
+    }
 
     const onPointerMove = (event) => {
       if (event.pointerType === 'touch') return
-      const bounds = scene.getBoundingClientRect()
-      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 8
-      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8
+      if (!cachedBounds || boundsDirty) refreshBounds()
+      if (!cachedBounds.width || !cachedBounds.height) return
+      pointerX = ((event.clientX - cachedBounds.left) / cachedBounds.width - 0.5) * 8
+      pointerY = ((event.clientY - cachedBounds.top) / cachedBounds.height - 0.5) * -8
       if (!frame) {
         frame = requestAnimationFrame(() => {
-          scene.style.setProperty('--scene-rotate-x', `${pointerY.toFixed(2)}deg`)
-          scene.style.setProperty('--scene-rotate-y', `${pointerX.toFixed(2)}deg`)
+          scene.style.setProperty('--scene-shift-x', `${(pointerX * 1.4).toFixed(1)}px`)
+          scene.style.setProperty('--scene-shift-y', `${(-pointerY * 1.1).toFixed(1)}px`)
           frame = 0
         })
       }
     }
 
     const reset = () => {
-      scene.style.setProperty('--scene-rotate-x', '0deg')
-      scene.style.setProperty('--scene-rotate-y', '0deg')
+      scene.style.setProperty('--scene-shift-x', '0px')
+      scene.style.setProperty('--scene-shift-y', '0px')
     }
 
-    scene.addEventListener('pointermove', onPointerMove)
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(markDirty)
+    resizeObserver?.observe(scene)
+    window.addEventListener('scroll', markDirty, { passive: true })
+    scene.addEventListener('pointerenter', refreshBounds, { passive: true })
+    scene.addEventListener('pointermove', onPointerMove, { passive: true })
     scene.addEventListener('pointerleave', reset)
     return () => {
+      resizeObserver?.disconnect()
+      window.removeEventListener('scroll', markDirty)
+      scene.removeEventListener('pointerenter', refreshBounds)
       scene.removeEventListener('pointermove', onPointerMove)
       scene.removeEventListener('pointerleave', reset)
       if (frame) cancelAnimationFrame(frame)

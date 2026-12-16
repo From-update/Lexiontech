@@ -64,7 +64,7 @@ export default function Products() {
               >
                 <TiltCard className={`products-card products-card-${index + 1}`}>
                   <Link className="products-card-image" to={`/products/${product.id}`} aria-label={`View ${product.title}`}>
-                    <img src={product.image} alt={product.imageAlt} loading="lazy" />
+                    <img src={product.image} alt={product.imageAlt} loading="lazy" decoding="async" />
                     <span className="products-card-number">PRODUCT {product.number}</span>
                     <span className="products-card-image-arrow"><MoveUpRight size={17} aria-hidden="true" /></span>
                   </Link>

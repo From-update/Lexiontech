@@ -76,14 +76,14 @@
 .products-scroll-cue svg{color:#e77cff;animation:products-scroll-bob 1.8s ease-in-out infinite}
 
 .products-hero-art{
-  --scene-rotate-x:0deg;--scene-rotate-y:0deg;
+  --scene-shift-x:0px;--scene-shift-y:0px;
   position:relative;width:100%;max-width:690px;aspect-ratio:1.15;margin-inline:auto;
-  perspective:1000px;isolation:isolate
+  perspective:1000px;isolation:isolate;contain:layout style paint
 }
 .products-scene-glow{
-  position:absolute;inset:13% 8%;z-index:-1;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(162,39,223,.3),rgba(90,27,145,.13) 42%,transparent 72%);
-  filter:blur(32px);animation:products-scene-glow 7s ease-in-out infinite alternate
+  position:absolute;inset:4% 2%;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(162,39,223,.26),rgba(116,32,175,.14) 32%,rgba(90,27,145,.05) 56%,transparent 74%);
+  pointer-events:none
 }
 .products-scene-grid{
   position:absolute;inset:8% 2%;z-index:-1;opacity:.36;
@@ -99,19 +99,19 @@
 .products-orbit-two{width:78%;height:55%;transform:translate(-50%,-50%) rotate(54deg);border-color:rgba(231,66,255,.23);animation:products-orbit-two 29s linear infinite}
 .products-orbit-three{width:62%;height:76%;transform:translate(-50%,-50%) rotate(74deg);border-color:rgba(144,105,255,.25);animation:products-orbit-one 33s linear infinite reverse}
 .products-orbit-core{
-  position:absolute;inset:0;z-index:2;
-  transform:rotateX(var(--scene-rotate-x)) rotateY(var(--scene-rotate-y));
-  transform-style:preserve-3d;transition:transform .18s ease-out
+  position:absolute;inset:0;z-index:2
 }
 .products-orbit-core .products-hero-helix{top:0;right:0;width:100%;height:100%;opacity:.94}
 .products-orbit-item{
   position:absolute;z-index:3;display:flex;align-items:center;gap:10px;
-  min-width:138px;padding:13px 15px;border:1px solid rgba(224,167,255,.28);
-  border-radius:15px;background:linear-gradient(135deg,rgba(41,20,60,.85),rgba(15,9,25,.86));
-  color:#e8c4ff;box-shadow:0 10px 38px rgba(0,0,0,.32),0 0 25px rgba(188,58,242,.12);
-  backdrop-filter:blur(14px);animation:products-tile-float 5.2s ease-in-out infinite
+  min-width:138px;padding:13px 15px;border:1px solid rgba(224,167,255,.32);
+  border-radius:15px;background:linear-gradient(135deg,rgba(38,18,58,.94),rgba(14,8,24,.96));
+  color:#e8c4ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.35);
+  transform:translate3d(calc(var(--scene-shift-x) * .5),calc(var(--scene-shift-y) * .5),0);
+  transition:transform .24s ease-out;
+  animation:products-tile-float 5.2s ease-in-out infinite
 }
-.products-orbit-item svg{flex:0 0 auto;color:#e962ff;filter:drop-shadow(0 0 8px rgba(229,43,255,.65))}
+.products-orbit-item svg{flex:0 0 auto;color:#e962ff}
 .products-orbit-item span{font-size:10px;font-weight:600;letter-spacing:.015em}
 .products-orbit-item-food{top:18%;left:5%;animation-delay:-.8s}
 .products-orbit-item-ai{top:11%;right:4%;animation-delay:-2.2s}
@@ -119,14 +119,13 @@
 .products-orbit-item-modules{bottom:11%;left:6%;animation-delay:-3.1s}
 .products-scene-particle{
   position:absolute;left:var(--particle-x);top:var(--particle-y);width:3px;height:3px;
-  border-radius:50%;background:#f0b5ff;box-shadow:0 0 12px 2px rgba(229,43,255,.72);
+  border-radius:50%;background:#f0b5ff;
   animation:products-particle-pulse 3.5s ease-in-out var(--particle-delay) infinite alternate
 }
 .products-scene-platform{
   position:absolute;left:50%;bottom:10%;width:73%;height:16%;border:1px solid rgba(229,83,255,.42);
   border-radius:50%;background:radial-gradient(ellipse at center,rgba(183,54,242,.2),transparent 68%);
-  box-shadow:0 12px 45px rgba(166,39,224,.13),inset 0 0 25px rgba(229,43,255,.14);
-  transform:translateX(-50%) rotateX(68deg);animation:products-platform-pulse 4.5s ease-in-out infinite alternate
+  transform:translateX(-50%) rotateX(68deg);pointer-events:none
 }
 
 .products-featured{position:relative;padding:112px 0}
@@ -168,14 +167,13 @@
 }
 .products-card-image img{
   position:relative;z-index:1;width:100%;height:100%;padding:10px;
-  object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s ease;
-  filter:drop-shadow(0 12px 25px rgba(var(--product-accent),.12))
+  object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)
 }
-.products-card:hover .products-card-image img{transform:scale(1.035);filter:drop-shadow(0 16px 30px rgba(var(--product-accent),.3))}
+.products-card:hover .products-card-image img{transform:scale(1.03)}
 .products-card-number{
   position:absolute;top:15px;left:15px;z-index:2;padding:7px 10px;
-  border:1px solid rgba(228,186,255,.25);border-radius:99px;background:rgba(8,5,16,.62);
-  color:#f0d4ff;font-size:8px;font-weight:700;letter-spacing:1.35px;backdrop-filter:blur(10px)
+  border:1px solid rgba(228,186,255,.25);border-radius:99px;background:rgba(12,7,22,.88);
+  color:#f0d4ff;font-size:8px;font-weight:700;letter-spacing:1.35px
 }
 .products-card-image-arrow{
   position:absolute;right:15px;bottom:15px;z-index:2;display:grid;width:36px;height:36px;place-items:center;
@@ -269,7 +267,7 @@
 @keyframes products-orbit-one{to{rotate:1turn}}
 @keyframes products-orbit-two{to{rotate:-1turn}}
 @keyframes products-tile-float{50%{translate:0 -9px}}
-@keyframes products-particle-pulse{to{opacity:.25;scale:.65}}
+@keyframes products-particle-pulse{to{opacity:.25}}
 @keyframes products-platform-pulse{to{opacity:.55;scale:.95}}
 @media (max-width:1050px){
   .products-hero{min-height:780px}

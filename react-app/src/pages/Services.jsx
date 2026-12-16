@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Reveal from '../components/Reveal.jsx'
-import ServicesOrbitalScene from '../components/ServicesOrbitalScene.jsx'
+import ServicesEcosystem from '../components/ServicesEcosystem.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import { SERVICE_ICONS, SERVICES } from '../data/siteData.js'
@@ -11,7 +11,7 @@ import '../styles/services.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const serviceAccents = ['#d692ff', '#be76ff', '#9c8bff', '#ee80dc']
+const serviceAccents = ['#d94fd9', '#b86dff', '#e55ce6', '#9b6bff']
 
 function DetailList({ title, items, type = 'list' }) {
   const List = type === 'process' ? 'ol' : 'ul'
@@ -35,16 +35,36 @@ function DetailList({ title, items, type = 'list' }) {
 export default function Services() {
   const location = useLocation()
   const pageRef = useRef(null)
+  const scrollFrameRef = useRef(0)
   const [openId, setOpenId] = useState(null)
   const reducedMotion = usePrefersReducedMotion()
 
   usePageMeta(
     'Services | LexionTech Solution',
-    'Explore LexionTech software, infrastructure, and digital marketing services.',
+    'From SaaS and AI to ERP, CRM, cloud, and more — explore LexionTech digital technology services.',
   )
 
+  const scrollToService = useCallback((serviceId) => {
+    if (scrollFrameRef.current) window.cancelAnimationFrame(scrollFrameRef.current)
+    scrollFrameRef.current = window.requestAnimationFrame(() => {
+      scrollFrameRef.current = 0
+      document.getElementById(serviceId)?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'center',
+      })
+    })
+  }, [reducedMotion])
+
+  const handleSelectService = useCallback((serviceId) => {
+    setOpenId(serviceId)
+    scrollToService(serviceId)
+  }, [scrollToService])
+
+  useEffect(() => () => {
+    if (scrollFrameRef.current) window.cancelAnimationFrame(scrollFrameRef.current)
+  }, [])
+
   useEffect(() => {
-    let frame = 0
     const id = decodeURIComponent(location.hash.slice(1))
     const service = SERVICES.find((entry) => entry.id === id)
     if (!service) {
@@ -52,38 +72,28 @@ export default function Services() {
       return undefined
     }
     setOpenId(service.id)
-    frame = window.requestAnimationFrame(() => {
-      document.getElementById(service.id)?.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'center',
-      })
-    })
-    return () => window.cancelAnimationFrame(frame)
-  }, [location.hash, reducedMotion])
+    scrollToService(service.id)
+    return undefined
+  }, [location.hash, scrollToService])
 
   useEffect(() => {
     if (reducedMotion) return undefined
     const context = gsap.context(() => {
       const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } })
       entrance
-        .fromTo('.services-hero-eyebrow', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.52 })
-        .fromTo('.services-hero-title', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7 }, '-=0.28')
-        .fromTo('.services-hero-description', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.55 }, '-=0.38')
-        .fromTo('.services-hero-actions, .services-stat', { autoAlpha: 0, y: 14 }, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.48,
-          stagger: 0.08,
-        }, '-=0.25')
-        .fromTo('.services-hero-art', { autoAlpha: 0, scale: 0.92 }, {
+        .fromTo('.services-hero-eyebrow', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.48 })
+        .fromTo('.services-hero-title', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.65 }, '-=0.26')
+        .fromTo('.services-hero-description', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5 }, '-=0.35')
+        .fromTo('.services-sphere-mount', { autoAlpha: 0, scale: 0.92 }, {
           autoAlpha: 1,
           scale: 1,
-          duration: 0.9,
+          duration: 0.8,
           ease: 'power2.out',
-        }, '-=0.72')
+          clearProps: 'transform',
+        }, '-=0.45')
 
       gsap.to('.services-hero-halo', {
-        yPercent: 14,
+        yPercent: 12,
         ease: 'none',
         scrollTrigger: {
           trigger: '.services-hero',
@@ -141,67 +151,45 @@ export default function Services() {
       <section className="services-hero" id="services-overview">
         <div className="services-hero-halo" aria-hidden="true" />
         <div className="services-hero-grid" aria-hidden="true" />
-        <div className="container services-hero-layout">
-          <div className="services-hero-copy">
-            <p className="services-hero-eyebrow"><span />OUR SERVICES</p>
+
+        <div className="container services-hero-container">
+          <header className="services-hero-header">
+            <p className="services-hero-eyebrow">
+              <span aria-hidden="true" />
+              OUR SERVICES
+              <span aria-hidden="true" />
+            </p>
             <h1 className="services-hero-title">
-              Technology Solutions That Create <span className="services-impact">Impact</span>
+              A Complete Digital Ecosystem
+              <span className="services-hero-title-line">
+                for <span className="services-impact">Your Business</span>
+              </span>
             </h1>
             <p className="services-hero-description">
-              End-to-end digital solutions to build, scale, and run your business seamlessly.
+              From SaaS and AI to ERP, CRM, cloud, and more — we build, manage, and scale the technology your business needs.
             </p>
-            <div className="services-hero-actions">
-              <a className="btn btn-primary" href="#services-catalog">
-                Explore Services <span aria-hidden="true">↓</span>
-              </a>
-              <Link className="btn btn-ghost" to="/contact">Talk to Us <span aria-hidden="true">↗</span></Link>
-            </div>
-            <dl className="services-stats" aria-label="LexionTech services and experience">
-              <div className="services-stat">
-                <dt>12+</dt>
-                <dd>Services</dd>
-              </div>
-              <div className="services-stat">
-                <dt>20+</dt>
-                <dd>Technologies</dd>
-              </div>
-              <div className="services-stat">
-                <dt>10+</dt>
-                <dd>Projects Delivered</dd>
-              </div>
-            </dl>
-          </div>
-          <div
-            className="services-hero-art"
-            role="img"
-            aria-label="A LexionTech branded 3D cube surrounded by twelve orbiting service nodes"
-          >
-            <div className="services-scene-glow" aria-hidden="true" />
-            <ServicesOrbitalScene />
-            <span className="services-scene-label services-scene-label-top" aria-hidden="true">
-              <span className="services-live-dot" /> 12 SERVICE MODULES
-            </span>
-            <span className="services-scene-label services-scene-label-bottom" aria-hidden="true">
-              CONNECTED TECHNOLOGY
-            </span>
-          </div>
+          </header>
+
+          <ServicesEcosystem
+            services={SERVICES}
+            activeId={openId}
+            onSelectService={handleSelectService}
+          />
         </div>
-        <a className="services-scroll-cue" href="#services-catalog" aria-label="Scroll to all services">
-          <span aria-hidden="true" />
-          <span>SCROLL TO EXPLORE</span>
-        </a>
       </section>
 
       <section className="services-catalog" id="services-catalog">
         <div className="services-catalog-light" aria-hidden="true" />
         <div className="container">
-          <Reveal as="p" className="services-section-kicker">OUR EXPERTISE</Reveal>
-          <Reveal as="h2" className="services-section-title">
-            A complete toolkit for <span className="services-impact">what&apos;s next.</span>
-          </Reveal>
-          <Reveal as="p" className="services-section-description">
-            Explore each service to see its overview, deliverables, process, and technology stack.
-          </Reveal>
+          <div className="services-catalog-header">
+            <Reveal as="h2" className="services-section-title">
+              <span className="services-title-slash" aria-hidden="true" />
+              Explore Our Services
+            </Reveal>
+            <Reveal as="p" className="services-section-description">
+              Detailed information about each service, what we deliver and the technologies we use.
+            </Reveal>
+          </div>
 
           <Reveal className="services-grid services-catalog-grid">
             {SERVICES.map((service, index) => {
@@ -219,24 +207,22 @@ export default function Services() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`service-details-${service.id}`}
-                    onClick={() => setOpenId((current) => current === service.id ? null : service.id)}
+                    onClick={() => setOpenId((current) => (current === service.id ? null : service.id))}
                   >
                     <span className="service-card-topline">
                       <span className="service-code">{service.code}</span>
                       <span className="service-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
                           <g dangerouslySetInnerHTML={{ __html: SERVICE_ICONS[service.id] || '' }} />
                         </svg>
                       </span>
-                      <span className="service-icon-orbit" aria-hidden="true" />
                     </span>
                     <span className="service-card-title" role="heading" aria-level="3">{service.title}</span>
                     <span className="service-card-summary">{service.summary}</span>
                     <span className="service-card-link">
-                      {isOpen ? 'Close Service' : 'Explore Service'}
-                      <span className="service-card-arrow" aria-hidden="true">{isOpen ? '−' : '↗'}</span>
+                      Explore Service
+                      <span className="service-card-arrow" aria-hidden="true">{isOpen ? '−' : '→'}</span>
                     </span>
-                    <span className="service-card-focus" aria-hidden="true" />
                   </button>
 
                   <div

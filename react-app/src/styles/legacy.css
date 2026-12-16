@@ -154,7 +154,6 @@ body{
     radial-gradient(ellipse 80% 40% at 50% 0%, rgba(91,30,140,0.16), transparent 60%),
     radial-gradient(ellipse 60% 30% at 90% 70%, rgba(171,44,179,0.07), transparent 65%),
     var(--bg);
-  background-attachment:fixed;
   color:var(--text);
   overflow-x:hidden;
   line-height:1.6;
@@ -701,12 +700,6 @@ html.lenis, html.lenis body{height:auto}
   background:linear-gradient(90deg,var(--primary),var(--primary-light),#7B3FF2);
   box-shadow:0 0 12px rgba(217,79,217,0.75);pointer-events:none;
   transition:width .08s linear;
-}
-
-/* Subtle editorial grain overlay for depth */
-body::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.026;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Staggered card entrances inside .reveal grids */

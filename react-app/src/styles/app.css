@@ -182,16 +182,14 @@ button:focus-visible{outline:2px solid var(--primary-light);outline-offset:4px}
 }
 
 body::before{
-  content:'';position:fixed;inset:-12%;z-index:0;pointer-events:none;opacity:.34;
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;
   background:
     radial-gradient(ellipse 34% 30% at 14% 25%,rgba(113,44,174,.3),transparent 78%),
     radial-gradient(ellipse 38% 36% at 86% 72%,rgba(171,44,179,.22),transparent 78%),
     linear-gradient(rgba(220,190,255,.025) 1px,transparent 1px),
     linear-gradient(90deg,rgba(220,190,255,.025) 1px,transparent 1px);
   background-size:auto,auto,92px 92px,92px 92px;
-  mask-image:radial-gradient(ellipse at 50% 45%,#000 12%,transparent 100%);
-  animation:global-aurora-drift 32s ease-in-out infinite alternate;
-  will-change:transform
+  mask-image:radial-gradient(ellipse at 50% 45%,#000 12%,transparent 100%)
 }
 .btn-primary,.nav-cta{
   transition:transform .25s ease,translate .18s ease,box-shadow .25s ease,background .25s ease
