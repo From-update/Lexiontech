@@ -10,8 +10,8 @@ const ContactVisual = lazy(() => import('../components/ContactVisual.jsx'))
 
 export default function Contact() {
   usePageMeta(
-    'Contact | LexionTech Solution',
-    'Start a conversation with LexionTech Solution about your next digital product or technology project.',
+    'Contact LexionTech Solution | Pollachi & Coimbatore IT Company',
+    'Contact LexionTech Solution in Pollachi, serving Coimbatore and Tamil Nadu, to start your software, AI, web, or digital marketing project.',
   )
 
   return (

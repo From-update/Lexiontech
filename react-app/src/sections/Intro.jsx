@@ -16,7 +16,7 @@ export default function Intro() {
           MORE THAN A DIGITAL AGENCY.<br /><span className="grad-text">YOUR TECHNOLOGY PARTNER.</span>
         </Reveal>
         <Reveal as="p" className="section-sub center">
-          LexionTech brings software engineering, web development, server infrastructure, creative design, content production, and digital marketing together under one roof — so you don&apos;t juggle five vendors to grow one business.
+          Based in Pollachi and serving businesses across Coimbatore and Tamil Nadu, LexionTech Solution brings software engineering, web development, server infrastructure, creative design, and digital marketing together under one roof — so you don&apos;t juggle five vendors to grow one business.
         </Reveal>
         <Reveal className="pillars">
           {pillars.map(([num, title, description]) => (

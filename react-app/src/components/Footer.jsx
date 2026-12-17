@@ -62,7 +62,7 @@ export default function Footer() {
             </Link>
             <p className="footer-tagline">BRANDING | MARKETING | GROWING</p>
             <p className="footer-description">
-              Innovating technologies, empowering businesses and shaping a smarter digital future together.
+              Innovating technologies, empowering businesses across Pollachi, Coimbatore, and worldwide, and shaping a smarter digital future together.
             </p>
             <div className="footer-socials" aria-label="LexionTech social and business profiles">
               {SOCIAL_LINKS.map(({ label, mark, href }) => {
@@ -130,7 +130,7 @@ export default function Footer() {
           <nav className="footer-legal" aria-label="Legal">
             <span>Privacy Policy</span>
             <span>Terms of Service</span>
-            <span>Sitemap</span>
+            <a href="/sitemap.xml">Sitemap</a>
           </nav>
         </div>
       </div>

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 export default function NotFound() {
-  usePageMeta('Page not found | LexionTech Solution', 'The requested page could not be found.')
+  usePageMeta('Page not found | LexionTech Solution', 'The requested page could not be found.', { noindex: true })
   return (
     <div className="page active">
       <section className="not-found">

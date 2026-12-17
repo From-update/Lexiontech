@@ -15,8 +15,8 @@ export default function Services() {
   const reducedMotion = usePrefersReducedMotion()
 
   usePageMeta(
-    'Services | LexionTech Solution',
-    'From SaaS and AI to ERP, CRM, cloud, and more — explore LexionTech digital technology services.',
+    'Services | LexionTech Solution — Pollachi & Coimbatore IT Solutions',
+    'SaaS, AI solutions, custom software development, ERP & CRM, cloud hosting, cybersecurity, mobile apps, and digital marketing in Pollachi & Coimbatore.',
   )
 
   useEffect(() => {

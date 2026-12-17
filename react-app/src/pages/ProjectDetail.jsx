@@ -25,6 +25,7 @@ export default function ProjectDetail() {
   usePageMeta(
     project ? `${project.cat} | LexionTech Solution` : 'Project not found | LexionTech Solution',
     project?.desc || 'The requested project showcase entry was not found.',
+    { noindex: !project },
   )
 
   if (!project) {

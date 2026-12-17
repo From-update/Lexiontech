@@ -10,8 +10,9 @@ export default function ProductDetail() {
   const product = PRODUCTS.find((item) => item.id === slug)
 
   usePageMeta(
-    product ? `${product.title} | LexionTech` : 'Product not found | LexionTech',
+    product ? `${product.title} | LexionTech Solution` : 'Product not found | LexionTech Solution',
     product?.description || 'The requested LexionTech product was not found.',
+    { noindex: !product },
   )
 
   if (!product) {

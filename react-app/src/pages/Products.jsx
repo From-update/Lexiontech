@@ -9,8 +9,8 @@ import '../styles/products.css'
 
 export default function Products() {
   usePageMeta(
-    'Products | LexionTech Solution',
-    'Explore LexionTech digital products for operations and data analytics, AI-assisted operations, and team workflows.',
+    'Products | LexionTech Solution — Software & AI Platforms',
+    'Explore LexionTech Solution digital products for operations analytics, AI assistance, and workflow management, built in Pollachi for Coimbatore & global teams.',
   )
 
   return (

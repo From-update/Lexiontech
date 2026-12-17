@@ -46,8 +46,8 @@ export default function About() {
   const pageRef = useRef(null)
   const reducedMotion = usePrefersReducedMotion()
   usePageMeta(
-    'About LexionTech Solution',
-    'Learn about LexionTech Solution, its story, mission, vision, values, and leadership team.',
+    'About LexionTech Solution | IT & Software Company in Pollachi & Coimbatore',
+    'Learn about LexionTech Solution, a technology and software solutions company based in Pollachi serving Coimbatore — our mission, vision, values, and founders.',
   )
 
   useEffect(() => {

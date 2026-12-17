@@ -5,6 +5,7 @@ import CallToAction from '../sections/CallToAction.jsx'
 import Founders from '../sections/Founders.jsx'
 import Hero from '../sections/Hero.jsx'
 import Intro from '../sections/Intro.jsx'
+import LocalFocusTags from '../sections/LocalFocusTags.jsx'
 import ServicesGrid from '../sections/ServicesGrid.jsx'
 import TechnologyEcosystem from '../sections/TechnologyEcosystem.jsx'
 import Timeline from '../sections/Timeline.jsx'
@@ -13,8 +14,8 @@ import WhyChooseUs from '../sections/WhyChooseUs.jsx'
 export default function Home() {
   const location = useLocation()
   usePageMeta(
-    'LexionTech Solution — Branding | Marketing | Growing',
-    'LexionTech Solution — your trusted partner for web, app, software, server and digital solutions.',
+    'LexionTech Solution — Best IT Company in Pollachi & Coimbatore | Software, AI & Web Solutions',
+    'LexionTech Solution is a trusted IT, software development, AI, SaaS, ERP & CRM, cloud hosting, and digital marketing company based in Pollachi, serving Coimbatore and businesses worldwide.',
   )
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function Home() {
       <TechnologyEcosystem />
       <Timeline />
       <Founders />
+      <LocalFocusTags />
       <CallToAction />
     </div>
   )
