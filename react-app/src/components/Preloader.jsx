@@ -8,6 +8,7 @@ const smoothStep = (start, end, value) => {
 }
 
 export default function Preloader({ onComplete }) {
+  const loaderRef = useRef(null)
   const stageRef = useRef(null)
   const canvasRef = useRef(null)
   const coreRef = useRef(null)
@@ -15,6 +16,7 @@ export default function Preloader({ onComplete }) {
   const reducedMotion = usePrefersReducedMotion()
 
   useEffect(() => {
+    const loader = loaderRef.current
     const canvas = canvasRef.current
     const stage = stageRef.current
     const core = coreRef.current
@@ -33,9 +35,12 @@ export default function Preloader({ onComplete }) {
     let center
     let frame = 0
     let doneLoading = document.readyState === 'complete'
+    let finishStartedAt = null
+    let finishStartValue = 0
     let finished = false
     let lastProgressUpdate = 0
     let completionTimer = 0
+    let fallbackTimer = 0
 
     for (let row = 0; row < colorBuckets; row += 1) {
       const mix = row / (colorBuckets - 1)
@@ -64,11 +69,24 @@ export default function Preloader({ onComplete }) {
     const draw = (now) => {
       const elapsed = (now - startedAt) / 1000
       const age = now - startedAt
-      const value = reducedMotion
-        ? 1
-        : doneLoading && age >= 3000
-          ? Math.min(1, (age - 3000) / 800)
-          : Math.min(0.9, 0.9 * (1 - Math.exp(-age / 3000)))
+
+      let value
+      if (reducedMotion) {
+        value = 1
+      } else {
+        const readyToComplete = (doneLoading && age >= 1400) || age >= 3200
+        if (readyToComplete && finishStartedAt === null) {
+          finishStartedAt = now
+          finishStartValue = Math.min(0.88, 0.88 * (1 - Math.exp(-age / 850)))
+        }
+        if (finishStartedAt !== null) {
+          const ramp = smoothStep(0, 550, now - finishStartedAt)
+          value = finishStartValue + (1 - finishStartValue) * ramp
+        } else {
+          value = Math.min(0.88, 0.88 * (1 - Math.exp(-age / 850)))
+        }
+      }
+
       const front = 1.5 - 3 * value
       const rotationY = reducedMotion ? 0 : elapsed * 0.55
       const tilt = 0.28
@@ -144,15 +162,16 @@ export default function Preloader({ onComplete }) {
       const logoOpacity = smoothStep(0.42, 0.88, value)
       core.style.opacity = logoOpacity
       core.style.transform = `scale(${0.7 + 0.3 * logoOpacity})`
-      if (reducedMotion || now - lastProgressUpdate > 100) {
+      if (reducedMotion || value >= 1 || now - lastProgressUpdate > 90) {
         setProgress(Math.round(value * 100))
         lastProgressUpdate = now
       }
-      if (!finished && doneLoading && (reducedMotion || age >= 3800)) {
+      if (!finished && value >= 1) {
         finished = true
-        completionTimer = window.setTimeout(onComplete, reducedMotion ? 0 : 800)
+        if (!reducedMotion) loader?.classList.add('hide')
+        completionTimer = window.setTimeout(onComplete, reducedMotion ? 0 : 420)
       }
-      if (reducedMotion) {
+      if (reducedMotion || finished) {
         frame = 0
         return
       }
@@ -162,7 +181,7 @@ export default function Preloader({ onComplete }) {
       if (document.hidden && frame) {
         cancelAnimationFrame(frame)
         frame = 0
-      } else if (!document.hidden && !frame) {
+      } else if (!document.hidden && !frame && !finished) {
         if (reducedMotion) draw(performance.now())
         else frame = requestAnimationFrame(draw)
       }
@@ -170,6 +189,8 @@ export default function Preloader({ onComplete }) {
 
     resize()
     document.body.classList.add('lx-loading')
+    // Never leave live visitors stuck on the preloader if an external resource delays window.load
+    fallbackTimer = window.setTimeout(() => { doneLoading = true }, 3200)
     if (reducedMotion) draw(performance.now())
     else if (!document.hidden) frame = requestAnimationFrame(draw)
     window.addEventListener('resize', resize)
@@ -178,6 +199,7 @@ export default function Preloader({ onComplete }) {
     return () => {
       cancelAnimationFrame(frame)
       window.clearTimeout(completionTimer)
+      window.clearTimeout(fallbackTimer)
       window.removeEventListener('resize', resize)
       window.removeEventListener('load', onLoad)
       document.removeEventListener('visibilitychange', onVisibilityChange)
@@ -186,7 +208,7 @@ export default function Preloader({ onComplete }) {
   }, [onComplete, reducedMotion])
 
   return (
-    <div id="lxLoader" role="status" aria-live="polite" aria-label="Loading LexionTech">
+    <div id="lxLoader" ref={loaderRef} role="status" aria-live="polite" aria-label="Loading LexionTech">
       <div className="lx-stage" ref={stageRef}>
         <div className="lx-glow" />
         <canvas id="lxCanvas" ref={canvasRef} aria-hidden="true" />

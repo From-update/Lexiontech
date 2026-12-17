@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import '@lottiefiles/dotlottie-wc'
 import { PROCESS_STEPS } from '../data/siteData.js'
 import Reveal from '../components/Reveal.jsx'
 import useTimelineCelebration from '../hooks/useTimelineCelebration.js'
@@ -77,6 +76,7 @@ export default function Timeline() {
       start: 'top 70%',
       once: true,
       onEnter: () => {
+        import('@lottiefiles/dotlottie-wc').catch(() => {})
         activate(0)
         animation.play()
       },
