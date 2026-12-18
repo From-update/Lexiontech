@@ -1,8 +1,8 @@
 import Reveal from '../components/Reveal.jsx'
 
 const pillars = [
-  ['01', 'Develop', 'Robust, scalable code built right the first time.'],
-  ['02', 'Design', 'Interfaces that feel premium and work everywhere.'],
+  ['01', 'Design', 'Interfaces that feel premium and work everywhere.'],
+  ['02', 'Develop', 'Robust, scalable code built right the first time.'],
   ['03', 'Deploy', 'Reliable infrastructure that keeps you online.'],
   ['04', 'Grow', 'Marketing and support that compounds results.'],
 ]
